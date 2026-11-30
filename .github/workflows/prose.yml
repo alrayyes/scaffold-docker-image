@@ -16,6 +16,9 @@ on:
     paths:
       - "**/*.md"
       - .vale.ini
+      - scripts/lint-prose.sh
+      - scripts/check-vale-pins.sh
+      - scripts/test-check-vale-pins.sh
       - .ltex.json
       - styles/**
       - scripts/lint-*.sh
@@ -25,6 +28,9 @@ on:
     paths:
       - "**/*.md"
       - .vale.ini
+      - scripts/lint-prose.sh
+      - scripts/check-vale-pins.sh
+      - scripts/test-check-vale-pins.sh
       - .ltex.json
       - styles/**
       - scripts/lint-*.sh
@@ -69,6 +75,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the Vale packages are pinned
+        run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
 
       # From the release tarball rather than `go install`: form-handler builds
       # Vale with the Go toolchain it already has for its own source, and this
