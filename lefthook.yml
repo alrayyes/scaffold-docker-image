@@ -46,20 +46,19 @@ pre-push:
     - run: sh .ci/test-check-release-type && shellcheck .ci/*
     # The mechanics hook's own cases, and shellcheck over them.
     - run: ./scripts/test-lint-mechanics.sh && shellcheck scripts/test-lint-mechanics.sh
-
-    # May write, but only to what the commit contains. Every job is handed
-    # {staged_files}, so a half-finished file elsewhere in the tree can't fail, or
-    # be rewritten by, a commit. A commit should not fail over a quote style or a
-    # table alignment a tool can settle by itself, so every fixer runs and
-    # `stage_fixed` restages what it touched. `docker build` doesn't look at the
-    # commit at all; it runs in pre-push and CI.
-    #
-    # Prettier runs before markdownlint, never after: Prettier decides the layout
-    # and markdownlint judges what Prettier produced. The other order has
-    # markdownlint fixing something Prettier is about to overwrite.
     - name: vale-pins-test
       run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
 
+# May write, but only to what the commit contains. Every job is handed
+# {staged_files}, so a half-finished file elsewhere in the tree can't fail, or
+# be rewritten by, a commit. A commit should not fail over a quote style or a
+# table alignment a tool can settle by itself, so every fixer runs and
+# `stage_fixed` restages what it touched. `docker build` doesn't look at the
+# commit at all; it runs in pre-push and CI.
+#
+# Prettier runs before markdownlint, never after: Prettier decides the layout
+# and markdownlint judges what Prettier produced. The other order has
+# markdownlint fixing something Prettier is about to overwrite.
 pre-commit:
   parallel: false
   jobs:
