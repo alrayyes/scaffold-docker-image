@@ -9,6 +9,7 @@ node_modules/
 # Vale downloads these; only styles/House/ and the vocabulary are ours.
 styles/Google/
 styles/proselint/
+styles/.vale-packages
 
 # Where CI puts bun's cache. GitHub can only cache paths inside the project.
 .bun-cache/

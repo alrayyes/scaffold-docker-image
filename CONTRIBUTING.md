@@ -71,8 +71,9 @@ if there is one copy of each:
 The first `bun run lint:mechanics` downloads ltex-ls-plus, which is about
 300 MB because it ships its own JVM. It caches outside the repository under
 `$XDG_CACHE_HOME`, so that is once per machine and a few seconds thereafter.
-Vale fetches its style packages into `styles/` on first run; both of those
-directories are gitignored.
+Vale fetches its style packages into `styles/` on first run, and again
+whenever the pins in `.vale.ini` change; the cache and the fetched styles are
+gitignored.
 
 CI adds one check the hooks cannot: it runs the built image and asserts it
 doesn't run as root and carries what it exists to carry. If Alpine renames or
