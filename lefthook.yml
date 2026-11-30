@@ -49,6 +49,9 @@ pre-push:
     - name: vale-pins-test
       run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
 
+    - name: vale-styles-test
+      run: ./scripts/test-sync-vale-styles.sh && shellcheck scripts/sync-vale-styles.sh scripts/test-sync-vale-styles.sh
+
 # May write, but only to what the commit contains. Every job is handed
 # {staged_files}, so a half-finished file elsewhere in the tree can't fail, or
 # be rewritten by, a commit. A commit should not fail over a quote style or a
