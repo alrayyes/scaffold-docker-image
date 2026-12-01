@@ -4,7 +4,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-job=$(sed -n '/^  image:$/,$p' .github/workflows/release.yml)
+# Comments don't run, so they don't count.
+job=$(sed -n '/^  image:$/,$p' .github/workflows/release.yml | grep -v '^ *#')
 image=$(sed -n 's/.*docker build --pull -t \([^ ]*\) \.$/\1/p' .github/actions/build-and-smoke/action.yml)
 
 line() { printf '%s\n' "$job" | grep -n -- "$1" | head -n 1 | cut -d: -f1; }
@@ -18,3 +19,6 @@ push=$(line 'docker push')
 [ "$smoke" -lt "$push" ] || fail "the push comes before the smoke test"
 [ -z "$(line 'docker/build-push-action')" ] || fail "release.yml builds a second image"
 [ -n "$(line "docker tag $image ")" ] || fail "release.yml doesn't tag $image"
+[ -z "$(line 'docker build')" ] || fail "release.yml builds a second image"
+[ -z "$(line 'always()')" ] || fail "a step in the image job runs after a failure"
+[ -z "$(line 'continue-on-error')" ] || fail "a step in the image job may fail unnoticed"
