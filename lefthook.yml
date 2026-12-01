@@ -13,11 +13,11 @@ commit-msg:
 # Never writes. A hook rewriting files under a push leaves the pushed commit and
 # the working tree disagreeing about what was reviewed.
 #
-# Vale and LTeX are here rather than in pre-commit: LTeX runs a JVM from an
-# image that has to be pulled the first time, and Vale wants its style packages
-# fetched. After that a run over this repo's five documents is seconds, which is
-# cheap for something paid once a branch and far cheaper than finding a misspelt
-# product name from a red pipeline.
+# Vale and LTeX are here rather than in pre-commit: both read the whole tree,
+# and LTeX runs a JVM from an image that has to be pulled the first time. After
+# that a run over this repo's few documents is seconds, which is cheap for
+# something paid once a branch and far cheaper than finding a misspelt product
+# name from a red pipeline.
 #
 # gitleaks scans the whole history rather than the unpushed range: it takes a
 # second or two at this size, and CI does the same.
@@ -52,11 +52,6 @@ pre-push:
     - run: sh .ci/test-check-release-type && ./scripts/hook-tool.sh shellcheck .ci/*
     # The mechanics hook's own cases, and shellcheck over them.
     - run: ./scripts/test-lint-mechanics.sh && ./scripts/hook-tool.sh shellcheck scripts/test-lint-mechanics.sh
-    - name: vale-pins-test
-      run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
-
-    - name: vale-styles-test
-      run: ./scripts/test-sync-vale-styles.sh && shellcheck scripts/sync-vale-styles.sh scripts/test-sync-vale-styles.sh
 
 # May write, but only to what the commit contains. Every job is handed
 # {staged_files}, so a half-finished file elsewhere in the tree can't fail, or
