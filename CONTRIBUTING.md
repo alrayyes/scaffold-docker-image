@@ -5,8 +5,9 @@
 - **bun** `1.3.14`, pinned in `.bun-version`. It installs the dev dependencies
   and runs the hooks; there is no node in this repo any more.
 - **Docker**, to build the image and to run hadolint.
-- **gitleaks**, which the hooks run to scan for secrets. Install it from your
-  package manager; CI uses the image pinned in `.github/gitleaks/Dockerfile`.
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
 
 That is the whole toolchain. Everything else arrives through `bun install`.
 
@@ -31,7 +32,7 @@ bun run format:check        # prettier: Markdown and YAML layout
 bun run lint:md             # markdownlint: structure, links, heading levels
 bun run lint:mechanics      # ltex: grammar and spelling, every document
 bun run lint:prose          # vale: house style
-gitleaks git --redact --no-banner  # secrets, across the whole history
+./scripts/hook-tool.sh gitleaks git --redact --no-banner  # secrets, across the whole history
 
 docker run --rm -i -v "$PWD/.hadolint.yaml:/.hadolint.yaml:ro" hadolint/hadolint:v2.15.1-alpine@sha256:a1d49ae1a4e83c1dbad26b8c1ad7588c8bd1e04f4866b34ad3cac50335198552 hadolint --config /.hadolint.yaml - < Dockerfile
 docker build .

@@ -24,7 +24,7 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
-    - run: gitleaks git --redact --no-banner
+    - run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
     - run: bun run lint
     - run: bun run lint:pkg
     - run: bun run format:check
@@ -32,6 +32,11 @@ pre-push:
     # Grammar and spelling, from the pinned ltex-cli-plus image. It starts a
     # JVM, so it takes only the Markdown in the push, or all of it when
     # .ltex.json, the script or the image pin changed. CI checks everything.
+    - name: hook-tool-test
+      run: >-
+        ./scripts/test-hook-tool.sh &&
+        ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
+
     - name: mechanics
       glob:
         - "*.md"
@@ -44,9 +49,9 @@ pre-push:
     - run: docker build .
     # The release-type cases, and shellcheck over the scripts, so a broken
     # pattern fails here instead of letting a docs-only fix: release.
-    - run: sh .ci/test-check-release-type && shellcheck .ci/*
+    - run: sh .ci/test-check-release-type && ./scripts/hook-tool.sh shellcheck .ci/*
     # The mechanics hook's own cases, and shellcheck over them.
-    - run: ./scripts/test-lint-mechanics.sh && shellcheck scripts/test-lint-mechanics.sh
+    - run: ./scripts/test-lint-mechanics.sh && ./scripts/hook-tool.sh shellcheck scripts/test-lint-mechanics.sh
     - name: vale-pins-test
       run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
 
@@ -66,7 +71,7 @@ pre-push:
 pre-commit:
   parallel: false
   jobs:
-    - run: gitleaks git --staged --redact --no-banner
+    - run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
     - run: bun run lint:fix {staged_files}
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css}"
       stage_fixed: true
