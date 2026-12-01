@@ -5,8 +5,9 @@
 - **bun** `1.3.14`, pinned in `.bun-version`. It installs the dev dependencies
   and runs the hooks; there is no node in this repo any more.
 - **Docker**, to build the image and to run hadolint.
-- **gitleaks**, which the hooks run to scan for secrets. Install it from your
-  package manager; CI uses the image pinned in `.github/gitleaks/Dockerfile`.
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
 
 That is the whole toolchain. Everything else arrives through `bun install`.
 
@@ -31,7 +32,7 @@ bun run format:check        # prettier: Markdown and YAML layout
 bun run lint:md             # markdownlint: structure, links, heading levels
 bun run lint:mechanics      # ltex: grammar and spelling, every document
 bun run lint:prose          # vale: house style
-gitleaks git --redact --no-banner  # secrets, across the whole history
+./scripts/hook-tool.sh gitleaks git --redact --no-banner  # secrets, across the whole history
 
 docker run --rm -i -v "$PWD/.hadolint.yaml:/.hadolint.yaml:ro" hadolint/hadolint:v2.15.1-alpine@sha256:a1d49ae1a4e83c1dbad26b8c1ad7588c8bd1e04f4866b34ad3cac50335198552 hadolint --config /.hadolint.yaml - < Dockerfile
 docker build .
@@ -68,12 +69,10 @@ if there is one copy of each:
   hook rewriting files under a push leaves the pushed commit and your working
   tree disagreeing about what was reviewed.
 
-The first `bun run lint:mechanics` downloads ltex-ls-plus, which is about
-300 MB because it ships its own JVM. It caches outside the repository under
-`$XDG_CACHE_HOME`, so that is once per machine and a few seconds thereafter.
-Vale fetches its style packages into `styles/` on first run, and again
-whenever the pins in `.vale.ini` change. The ltex-ls-plus cache sits outside
-the repository; the fetched styles and the stamp recording them are gitignored.
+The first `bun run lint:mechanics` pulls the `ltex-cli-plus` image. Vale
+fetches its style packages into `styles/` on first run, and again whenever the
+pins in `.vale.ini` change. The fetched styles and the stamp recording them
+are gitignored.
 
 CI adds one check the hooks cannot: it runs the built image and asserts it
 doesn't run as root and carries what it exists to carry. If Alpine renames or
