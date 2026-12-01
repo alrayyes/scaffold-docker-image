@@ -1,0 +1,20 @@
+#!/bin/sh
+# The release must push the image the smoke test ran against, never a second
+# build, and only after that test passed.
+set -eu
+cd "$(dirname "$0")/.."
+
+job=$(sed -n '/^  image:$/,$p' .github/workflows/release.yml)
+image=$(sed -n 's/.*docker build --pull -t \([^ ]*\) \.$/\1/p' .github/actions/build-and-smoke/action.yml)
+
+line() { printf '%s\n' "$job" | grep -n -- "$1" | head -n 1 | cut -d: -f1; }
+fail() { echo "release gate: $1" >&2; exit 1; }
+
+[ -n "$image" ] || fail "no image tag found in build-and-smoke"
+smoke=$(line 'uses: ./.github/actions/build-and-smoke')
+push=$(line 'docker push')
+[ -n "$smoke" ] || fail "release.yml doesn't run the smoke test"
+[ -n "$push" ] || fail "release.yml doesn't push the tested image"
+[ "$smoke" -lt "$push" ] || fail "the push comes before the smoke test"
+[ -z "$(line 'docker/build-push-action')" ] || fail "release.yml builds a second image"
+[ -n "$(line "docker tag $image ")" ] || fail "release.yml doesn't tag $image"
