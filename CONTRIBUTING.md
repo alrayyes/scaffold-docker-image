@@ -69,10 +69,11 @@ if there is one copy of each:
   hook rewriting files under a push leaves the pushed commit and your working
   tree disagreeing about what was reviewed.
 
-The first `bun run lint:mechanics` pulls the `ltex-cli-plus` image. Vale
-fetches its style packages into `styles/` on first run, and again whenever the
-pins in `.vale.ini` change. The fetched styles and the stamp recording them
-are gitignored.
+The first `bun run lint:mechanics` pulls the `ltex-cli-plus` image.
+`scripts/vale.sh` runs Vale from a
+[container image](https://github.com/alrayyes/vale) that carries both style
+packages, so nothing downloads Vale or its styles. `.github/vale/Dockerfile` is
+the one place the image is pinned, and Dependabot bumps it there.
 
 CI adds one check the hooks cannot: it runs the built image and asserts it
 doesn't run as root and carries what it exists to carry. If Alpine renames or
