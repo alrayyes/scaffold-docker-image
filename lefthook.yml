@@ -13,11 +13,11 @@ commit-msg:
 # Never writes. A hook rewriting files under a push leaves the pushed commit and
 # the working tree disagreeing about what was reviewed.
 #
-# Vale and LTeX are here rather than in pre-commit: LTeX starts a JVM from an
-# image to pull the first time, and Vale wants its style packages fetched. After
-# that a run over this repo's five documents is seconds, which is
-# cheap for something paid once a branch and far cheaper than finding a
-# misspelt product name from a red pipeline.
+# Vale and LTeX are here rather than in pre-commit: LTeX runs a JVM from an
+# image that has to be pulled the first time, and Vale wants its style packages
+# fetched. After that a run over this repo's five documents is seconds, which is
+# cheap for something paid once a branch and far cheaper than finding a misspelt
+# product name from a red pipeline.
 #
 # gitleaks scans the whole history rather than the unpushed range: it takes a
 # second or two at this size, and CI does the same.
@@ -29,14 +29,14 @@ pre-push:
     - run: bun run lint:pkg
     - run: bun run format:check
     - run: bun run lint:md
-    # Grammar and spelling, from the pinned ltex-cli-plus image. It starts a
-    # JVM, so it takes only the Markdown in the push, or all of it when
-    # .ltex.json, the script or the image pin changed. CI checks everything.
     - name: hook-tool-test
       run: >-
         ./scripts/test-hook-tool.sh &&
         ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
 
+    # Grammar and spelling, from the pinned ltex-cli-plus image. It starts a
+    # JVM, so it takes only the Markdown in the push, or all of it when
+    # .ltex.json, the script or the image pin changed. CI checks everything.
     - name: mechanics
       glob:
         - "*.md"
