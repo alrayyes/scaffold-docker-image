@@ -34,7 +34,7 @@ jobs:
       - run: bun run lint
       - run: bun run lint:pkg
       # The release-type check's own cases; shellcheck ships on the runner.
-      - run: sh .ci/test-check-release-type && shellcheck .ci/*
+      - run: sh .ci/test-check-release-type && sh .ci/test-release-gate && shellcheck .ci/*
 
   # Fails only on advisories this change adds to bun.lock over its base
   # (rules/dependencies.md). What is already on main is the scan's to track, in

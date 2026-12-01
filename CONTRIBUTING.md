@@ -80,6 +80,9 @@ doesn't run as root and carries what it exists to carry. If Alpine renames or
 drops a package, `apk add` still succeeds for the rest and the build stays
 green, so the failure would otherwise turn up in whoever pulls the image.
 
+A release runs them too, and pushes the image that passed rather than building a
+second one; `.ci/test-release-gate` holds the workflow to that.
+
 The same build and smoke test also run every Monday (`scheduled-build.yml`), on
 the default branch, with no push needed. Alpine package versions are unpinned,
 so the package index can change under an unchanged base digest; a red scheduled

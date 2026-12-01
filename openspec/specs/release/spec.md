@@ -39,3 +39,19 @@ copies in. Prose, tests, CI and hook config, linter config, `styles/`,
 - **WHEN** a commit touches only `.github/`, `.claude/`, `openspec/`,
   `scripts/` or `styles/`
 - **THEN** release-please skips it, whatever its type
+
+### Requirement: Only a tested image is published
+
+The release SHALL push the image the smoke test ran against, and only after that
+test passed.
+
+#### Scenario: Smoke test fails
+
+- **WHEN** the smoke test fails during a release
+- **THEN** nothing is pushed to `ghcr.io`
+
+#### Scenario: Smoke test passes
+
+- **WHEN** the smoke test passes during a release
+- **THEN** the tested image is tagged and pushed without a second build, and its
+  digest is attested

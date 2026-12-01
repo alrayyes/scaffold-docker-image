@@ -49,7 +49,7 @@ pre-push:
     - run: docker build .
     # The release-type cases, and shellcheck over the scripts, so a broken
     # pattern fails here instead of letting a docs-only fix: release.
-    - run: sh .ci/test-check-release-type && ./scripts/hook-tool.sh shellcheck .ci/*
+    - run: sh .ci/test-check-release-type && sh .ci/test-release-gate && ./scripts/hook-tool.sh shellcheck .ci/*
     # The mechanics hook's own cases, and shellcheck over them.
     - run: ./scripts/test-lint-mechanics.sh && ./scripts/hook-tool.sh shellcheck scripts/test-lint-mechanics.sh
 

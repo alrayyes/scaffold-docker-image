@@ -13,7 +13,8 @@ or clone it, and replace the Dockerfile with the image you mean to ship.
   that runs the built image. A weekly scheduled build repeats both, so a base
   image or package index change that breaks the build shows up within a week.
 - release-please cutting the version from Conventional Commits, then building
-  the image, pushing it to `ghcr.io` and attesting its provenance.
+  the image, smoke testing it, pushing that same image to `ghcr.io` and
+  attesting its provenance.
 - Dependabot for the base image, the dev tooling and the workflows, with
   auto-merge for its pull requests.
 - Prose and style linting (Prettier, markdownlint, LTeX, Vale), commitlint
