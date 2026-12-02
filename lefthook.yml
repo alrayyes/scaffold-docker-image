@@ -34,6 +34,13 @@ pre-push:
         ./scripts/test-hook-tool.sh &&
         ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
 
+    # One image at one version in every file that pins it, which a dependency bot
+    # can't promise: it bumps the copy it reads (scripts/check-image-pins.sh).
+    - name: image-pins
+      run: >-
+        sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh &&
+        ./scripts/hook-tool.sh shellcheck scripts/check-image-pins.sh scripts/test-check-image-pins.sh
+
     # Grammar and spelling, from the pinned ltex-cli-plus image. It starts a
     # JVM, so it takes only the Markdown in the push, or all of it when
     # .ltex.json, the script or the image pin changed. CI checks everything.
