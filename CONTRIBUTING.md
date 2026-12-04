@@ -73,7 +73,7 @@ if there is one copy of each:
 The first `bun run lint:mechanics` pulls the `ltex-cli-plus` image.
 `scripts/vale.sh` runs Vale from a
 [container image](https://github.com/alrayyes/vale) that carries both style
-packages, so nothing downloads Vale or its styles. `.github/vale/Dockerfile` is
+packages, so nothing downloads Vale or its styles. `docker/vale/Dockerfile` is
 the one place the image is pinned, and Dependabot bumps it there.
 
 CI adds one check the hooks cannot: it runs the built image and asserts it
