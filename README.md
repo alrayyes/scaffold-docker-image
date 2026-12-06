@@ -66,7 +66,7 @@ the changelog entry. Merging it tags the release, and the same run builds the
 image, pushes it and attests it. Tags are bare semver, `0.2.0` and not `v0.2.0`.
 
 Only a change to what the image ships releases: a `feat:`, `fix:` or `perf:`
-commit has to touch the `Dockerfile` or another logic path, and a check on the
+commit has to change the `Dockerfile` or another logic path, and a check on the
 commit and the pull request title fails otherwise. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
