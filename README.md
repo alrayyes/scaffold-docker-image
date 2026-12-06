@@ -17,7 +17,7 @@ or clone it, and replace the Dockerfile with the image you mean to ship.
   attesting its provenance.
 - Dependabot for the base image, the dev tooling and the workflows, with
   auto-merge for its pull requests.
-- Prose and style linting (Prettier, markdownlint, LTeX, Vale), commitlint
+- Prose and style linting (Biome, markdownlint, LTeX, Vale), commitlint
   and a dependency-advisory scan.
 - OpenSpec, issue and pull request templates, `SECURITY.md` and
   `CONTRIBUTING.md`.
