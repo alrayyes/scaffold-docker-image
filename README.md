@@ -38,7 +38,7 @@ Docker to build the image and run hadolint. See [CONTRIBUTING.md](CONTRIBUTING.m
    `.github/actions/build-and-smoke/action.yml` and this README.
 4. Push a `0.1.0` tag on the first commit `main` can reach. Without a baseline
    tag, release-please's first release is `1.0.0` whatever the commits say.
-5. Add `RELEASE_TOKEN` as both an Actions secret and a Dependabot secret, turn
+5. Add the `RELEASE_TOKEN` secret under Actions and not under Dependabot, turn
    on branch protection, allow auto-merge, allow squash merging only, and mark
    the package public once it exists.
 
@@ -86,10 +86,25 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go through
 
 ## Actions event policy
 
-No workflow here uses `pull_request_target`, which GitHub's default Actions
-policy blocks on public repositories. If a repository made from this template
-sets its own policy, `allowed_events` is an allow-list: include every event in
-the `on:` of its workflows, or those workflows end in `startup_failure`.
+The workflows here use `pull_request_target`. GitHub's default Actions policy
+blocks that event on public repositories, and enforcement starts on 2026-12-02
+for repositories relying on the default. A public repository made from this
+template needs its own policy allowing the events its workflows use, or those
+workflows end in `startup_failure`:
+
+```sh
+gh api -X POST repos/<owner>/<repo>/actions/policies --input - <<'JSON'
+{"name":"allow-pull_request_target","enforcement":"active",
+ "rules":[{"type":"restrict_action_events",
+           "parameters":{"allowed_events":["pull_request_target","pull_request","push","schedule","workflow_dispatch"]}}]}
+JSON
+```
+
+`allowed_events` is an allow-list, so any event left out stops firing. Trim or
+extend the example to match the `on:` of the repository's own workflows. Changing
+an existing policy through the API (`PUT`) returned 404 for the owner's token, so
+edit it in the UI under Settings > Actions > Policies. See the
+[GitHub docs](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 
 ## Licence
 
