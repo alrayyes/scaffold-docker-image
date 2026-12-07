@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/alrayyes/scaffold-docker-image/compare/0.1.2...0.1.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump alpine from 3.24.4 to 3.25.0 ([#67](https://github.com/alrayyes/scaffold-docker-image/issues/67)) ([3851b42](https://github.com/alrayyes/scaffold-docker-image/commit/3851b427c2e00fcafd78a054479d856ffec56fa6))
+
 ## [0.1.2](https://github.com/alrayyes/scaffold-docker-image/compare/0.1.1...0.1.2) (2026-11-16)
 
 
