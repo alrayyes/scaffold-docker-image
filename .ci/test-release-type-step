@@ -43,7 +43,7 @@ commit() {
 
 # expect <pass|fail> <case>
 expect() {
-	if BASE=$base HEAD=$(git rev-parse HEAD) bash -e "$tmp/step" >"$tmp/out" 2>&1; then got=pass; else got=fail; fi
+	if BASE=$base HEAD=$(git rev-parse HEAD) sh -e "$tmp/step" >"$tmp/out" 2>&1; then got=pass; else got=fail; fi
 	[ "$got" = "$1" ] && return
 	echo "FAIL: $2: expected $1, got $got"
 	cat "$tmp/out"
