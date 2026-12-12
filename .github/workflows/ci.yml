@@ -124,6 +124,7 @@ jobs:
       # @commitlint/config-conventional as a sibling package.
       - run: bun install --frozen-lockfile
       - run: bunx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+      - run: sh .ci/test-release-type-step
       # feat:, fix: and perf: are what cut a release, so each must touch a logic
       # path (.ci/check-release-type). Merge commits are skipped.
       - name: release type
@@ -132,9 +133,11 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           for sha in $(git rev-list --no-merges "${BASE}..${HEAD}"); do
-            # shellcheck disable=SC2046
+            # Its own line, so -e sees git fail instead of checking no paths.
+            paths=$(git diff-tree --no-commit-id --name-only -r "$sha")
+            # shellcheck disable=SC2086
             git log -1 --format=%s "$sha" |
-              .ci/check-release-type $(git diff-tree --no-commit-ids --name-only -r "$sha") ||
+              .ci/check-release-type $paths ||
               { echo "commit $sha"; exit 1; }
           done
 
