@@ -1,6 +1,6 @@
 # Digest-pinned, so a rebuild reproduces what was scanned. Dependabot's Docker
 # updater reads this line and raises the pull request when either moves.
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # Replace this with what the image is for. Deliberately unpinned: an apk version
 # belongs to the Alpine branch the base is built on, and only the digest above gets
