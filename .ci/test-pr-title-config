@@ -39,6 +39,11 @@ grep -qF 'bunx commitlint --config "$CONFIG"' "$workflow" || {
 	echo "FAIL: the workflow doesn't pass CONFIG to commitlint"
 	failed=1
 }
+# shellcheck disable=SC2016 # the literal text in the workflow
+grep -qF "user.login == 'dependabot[bot]' && '.commitlintrc.dependabot.json' || '.commitlintrc.json' }}" "$workflow" || {
+	echo "FAIL: the workflow doesn't pick the config by the Dependabot author"
+	failed=1
+}
 check 'dependabot[bot]' "$long" pass
 check 'somebody' "$long" fail
 check 'dependabot[bot]' 'Bump a thing' fail
